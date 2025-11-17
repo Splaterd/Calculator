@@ -1,0 +1,75 @@
+#include <stdio.h>
+#include <string.h>
+
+// Function declarations
+int add(int a, int b);
+int subtract(int a, int b);
+int multiply(int a, int b);
+int divide(int a, int b);
+void promptUser(int *a, char *op, int *b);
+
+int main(void) {
+
+    int firstDigit;
+    int secondDigit;
+    char operator[2];
+    char name[15];
+
+    printf("Please enter your name: ");
+    scanf("%14s", name);
+    printf("Hello %s, welcome to the calculator machine 5000!\n", name);
+
+    // get user input
+    promptUser(&firstDigit, operator, &secondDigit);
+
+    
+    // decide operation
+    if (strcmp(operator, "+") == 0) {
+        printf("Result: %d\n", add(firstDigit, secondDigit));
+    }
+    else if (strcmp(operator, "-") == 0) {
+        printf("Result: %d\n", subtract(firstDigit, secondDigit));
+    }
+    else if (strcmp(operator, "*") == 0) {
+        printf("Result: %d\n", multiply(firstDigit, secondDigit));
+    }
+    else if (strcmp(operator, "/") == 0) {
+        if (secondDigit == 0) {
+            printf("Error! Cannot divide by zero.\n");
+        } else {
+            printf("Result: %d\n", divide(firstDigit, secondDigit));
+        }
+    }
+    else {
+        printf("Invalid operator.\n");
+    }
+
+    return 0;
+}
+
+int add(int firstDigit, int secondDigit) {
+    return firstDigit + secondDigit;
+}
+
+int subtract(int firstDigit, int secondDigit) {
+    return firstDigit - secondDigit;
+}
+
+int multiply(int firstDigit, int secondDigit) {
+    return firstDigit * secondDigit;
+}
+
+int divide(int firstDigit, int secondDigit) {
+    return firstDigit / secondDigit;
+}
+
+void promptUser(int *firstDigit, char *operator, int *secondDigit) {
+    printf("Please enter your first digit: ");
+    scanf("%d", firstDigit);
+
+    printf("Please enter the operator: ");
+    scanf("%1s", operator);
+
+    printf("Please enter your second digit: ");
+    scanf("%d", secondDigit);
+}
